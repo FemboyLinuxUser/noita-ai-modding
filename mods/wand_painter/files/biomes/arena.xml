@@ -7,7 +7,7 @@
     noise_type="SIN_CAPPED_SIMPLEX"
     mGradientAddNoise="1"
     mGradientEndY="1024"
-    mGradientHighNoise="134.057"
+    mGradientHighNoise="220"
     mGradientLowNoise="-292.571"
     mGradientNoiseScale="0.00128571"
     mGradientStartY="-1024"
@@ -40,13 +40,13 @@
       cave_strength_min="0.2"
       cave_strength_max="1"
       mountain_count_min="0"
-      mountain_count_max="8"
+      mountain_count_max="0"
       mountain_size_min="1"
       mountain_size_max="8"
-      surface_cave_childs_min="1"
-      surface_cave_childs_max="4"
-      surface_caves_count_min="3"
-      surface_caves_count_max="8"
+      surface_cave_childs_min="2"
+      surface_cave_childs_max="6"
+      surface_caves_count_min="5"
+      surface_caves_count_max="12"
       >
       <structures>
       </structures>
