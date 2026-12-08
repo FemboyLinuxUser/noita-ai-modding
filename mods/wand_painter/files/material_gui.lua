@@ -236,7 +236,8 @@ function material_gui_update()
 
       local item = wp_inventory_item_at_slot(player, slot, QUICK_SLOT_Y)
       if item then
-        local sprite = item_ui_sprite(item)
+        local item_material = wp_get_var(item, "material_name")
+        local sprite = item_material and item_material ~= "" and ICON_DIR .. item_material .. ".png" or item_ui_sprite(item)
         if sprite then
           GuiImage(gui, new_id(), sx + 2, slot_y + 2, sprite, 0.95, 0.75)
         end
