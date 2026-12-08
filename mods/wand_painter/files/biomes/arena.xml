@@ -1,11 +1,234 @@
 <Biome>
-  <Topology 
+  <Topology
     name="_EMPTY_"
+    background_image="data/weather_gfx/background_cave_02.png"
+    background_use_neighbor="0"
     lua_script="mods/wand_painter/files/biomes/arena.lua"
+    noise_type="SIN_CAPPED_SIMPLEX"
+    mGradientAddNoise="1"
+    mGradientEndY="1024"
+    mGradientHighNoise="134.057"
+    mGradientLowNoise="-292.571"
+    mGradientNoiseScale="0.00128571"
+    mGradientStartY="-1024"
+    mInsidePerlinClamped="0"
+    mInsidePerlinScaleMax="1.9999"
+    mInsidePerlinScaleMin="0.057143"
+    mInsidePerlinScaleX="0.9999"
+    mInsidePerlinScaleY="0.9999"
+    mInsidePerlinScaled="1"
+    mInsidePerlinSquared="0"
+    mMultiplierGradient="0.871429"
+    audio_ambience="cave"
+    audio_ambience_surface="hills"
     >
+    <BitmapCaves
+      name="bitmap_wand_painter_arena"
+      size_x="512"
+      size_y="256"
+      blob_caves_count_min="12"
+      blob_caves_count_max="32"
+      blob_caves_radius_min="2"
+      blob_caves_radius_max="10"
+      blob_caves_strength_min="1.5"
+      blob_caves_strength_max="3"
+      do_beginning_paths="1"
+      cave_childs_min="0"
+      cave_childs_max="2"
+      cave_count_min="25"
+      cave_count_max="60"
+      cave_strength_min="0.2"
+      cave_strength_max="1"
+      mountain_count_min="0"
+      mountain_count_max="8"
+      mountain_size_min="1"
+      mountain_size_max="8"
+      surface_cave_childs_min="1"
+      surface_cave_childs_max="4"
+      surface_caves_count_min="3"
+      surface_caves_count_max="8"
+      >
+      <structures>
+      </structures>
+    </BitmapCaves>
   </Topology>
-  <Materials 
-    name="empty" 
-     >
+
+  <!-- Layered material painting. The upper ~30% of the underground is soil;
+       below it is rock with depth-banded coal and sand plus oil, water and gold pockets. -->
+  <Materials name="wand_painter_arena">
+    <MaterialComponent
+      _enabled="1"
+      is_rare="0"
+      limit_min_y="-600"
+      limit_max_y="1200"
+      limit_y="1"
+      material_index="10"
+      material_min="-100"
+      material_max="100"
+      material_name="soil"
+      rare_polka_is_boxed="1"
+      rare_polka_probability="0"
+      rare_polka_radius_high="0.5"
+      rare_polka_radius_low="0.2"
+      rare_required_max="10"
+      rare_required_min="0"
+      rare_scale_x="0.05"
+      rare_scale_y="0.05"
+      rare_use_perlin="0"
+      rare_use_polka="0" >
+    </MaterialComponent>
+
+    <MaterialComponent
+      _enabled="1"
+      is_rare="0"
+      limit_min_y="1200"
+      limit_max_y="4800"
+      limit_y="1"
+      material_index="10"
+      material_min="-100"
+      material_max="100"
+      material_name="rock_static"
+      rare_polka_is_boxed="1"
+      rare_polka_probability="0"
+      rare_polka_radius_high="0.5"
+      rare_polka_radius_low="0.2"
+      rare_required_max="10"
+      rare_required_min="0"
+      rare_scale_x="0.05"
+      rare_scale_y="0.05"
+      rare_use_perlin="0"
+      rare_use_polka="0" >
+    </MaterialComponent>
+
+    <!-- Pockets inside and below the bands. -->
+    <MaterialComponent
+      _enabled="1"
+      is_rare="1"
+      limit_min_y="900"
+      limit_max_y="2100"
+      limit_y="1"
+      material_index="10"
+      material_min="0"
+      material_max="1"
+      material_name="coal_static"
+      rare_polka_is_boxed="1"
+      rare_polka_probability="0.22"
+      rare_polka_radius_high="0.75"
+      rare_polka_radius_low="0.30"
+      rare_required_max="10"
+      rare_required_min="0"
+      rare_scale_x="0.018"
+      rare_scale_y="0.012"
+      rare_use_perlin="1"
+      rare_use_polka="1" >
+    </MaterialComponent>
+
+    <MaterialComponent
+      _enabled="1"
+      is_rare="1"
+      limit_min_y="1650"
+      limit_max_y="2500"
+      limit_y="1"
+      material_index="10"
+      material_min="0"
+      material_max="1"
+      material_name="sand_static"
+      rare_polka_is_boxed="1"
+      rare_polka_probability="0.20"
+      rare_polka_radius_high="0.70"
+      rare_polka_radius_low="0.28"
+      rare_required_max="10"
+      rare_required_min="0"
+      rare_scale_x="0.018"
+      rare_scale_y="0.014"
+      rare_use_perlin="1"
+      rare_use_polka="1" >
+    </MaterialComponent>
+
+    <MaterialComponent
+      _enabled="1"
+      is_rare="1"
+      limit_min_y="2250"
+      limit_max_y="3500"
+      limit_y="1"
+      material_index="10"
+      material_min="0"
+      material_max="1"
+      material_name="oil"
+      rare_polka_is_boxed="0"
+      rare_polka_probability="0.11"
+      rare_polka_radius_high="0.52"
+      rare_polka_radius_low="0.20"
+      rare_required_max="10"
+      rare_required_min="0"
+      rare_scale_x="0.015"
+      rare_scale_y="0.012"
+      rare_use_perlin="1"
+      rare_use_polka="1" >
+    </MaterialComponent>
+
+    <MaterialComponent
+      _enabled="1"
+      is_rare="1"
+      limit_min_y="2450"
+      limit_max_y="3650"
+      limit_y="1"
+      material_index="10"
+      material_min="0"
+      material_max="1"
+      material_name="water"
+      rare_polka_is_boxed="0"
+      rare_polka_probability="0.10"
+      rare_polka_radius_high="0.50"
+      rare_polka_radius_low="0.18"
+      rare_required_max="10"
+      rare_required_min="0"
+      rare_scale_x="0.016"
+      rare_scale_y="0.012"
+      rare_use_perlin="1"
+      rare_use_polka="1" >
+    </MaterialComponent>
+
+    <MaterialComponent
+      _enabled="1"
+      is_rare="1"
+      limit_min_y="2500"
+      limit_max_y="4800"
+      limit_y="1"
+      material_index="10"
+      material_min="0"
+      material_max="1"
+      material_name="gold_static"
+      rare_polka_is_boxed="1"
+      rare_polka_probability="0.075"
+      rare_polka_radius_high="0.42"
+      rare_polka_radius_low="0.12"
+      rare_required_max="10"
+      rare_required_min="0"
+      rare_scale_x="0.012"
+      rare_scale_y="0.010"
+      rare_use_perlin="1"
+      rare_use_polka="1" >
+    </MaterialComponent>
+
+    <VegetationComponent
+      _enabled="1"
+      is_visual="1"
+      rand_seed="8376.86"
+      tree_extra_y="0"
+      tree_image_file=""
+      tree_image_visual=""
+      tree_material="moss"
+      tree_probability="0.828571"
+      tree_radius_high="0.414286"
+      tree_radius_low="0.228571"
+      tree_width="76.1143"
+      visual_color="0xff4fc05a"
+      visual_offset_x="3"
+      visual_offset_y="7.5"
+      is_grass="1"
+      grass_requires_neighbors="1"
+      material_on_top_of="soil" >
+    </VegetationComponent>
   </Materials>
 </Biome>

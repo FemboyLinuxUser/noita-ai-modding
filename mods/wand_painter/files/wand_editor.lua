@@ -395,6 +395,7 @@ function wand_editor_update()
   if editor_open then
     mouse_over = draw_editor(new_id, screen_w)
   end
-  -- Keep clicks on the editor from firing the wand.
-  set_controls_enabled(not mouse_over)
+  -- Keep clicks on the editor or material panel from firing the held item.
+  local material_mouse_over = material_gui_mouse_over and material_gui_mouse_over() or false
+  set_controls_enabled(not (mouse_over or material_mouse_over))
 end
