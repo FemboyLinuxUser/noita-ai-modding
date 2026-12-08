@@ -25,6 +25,7 @@ MARK_CHEST = 0xFF01F0A5
 MARK_FOUNTAIN = 0xFF01F0A6
 MARK_SHEEP = 0xFF01F0A7
 MARK_DUCK = 0xFF01F0A8
+MARK_BUILDINGS = 0xFF01F0A9
 
 W, H = 480, 256
 WALL = 16
@@ -90,6 +91,7 @@ def arena():
 
     mark(60, FLOOR_TOP - 1, MARK_SHEEP)
     mark(80, 149, MARK_DUCK)
+    mark(240, FLOOR_TOP - 1, MARK_BUILDINGS)
 
     write_png(os.path.join(HERE, "arena.png"), W, H, px)
 

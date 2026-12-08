@@ -1,0 +1,71 @@
+<Entity tags="teleportable_NOT,item">
+  <ItemComponent
+    _tags="enabled_in_world"
+    item_name="Material block"
+    max_child_items="0"
+    is_pickable="1"
+    is_equipable_forced="1"
+    ui_sprite="mods/wand_painter/files/items/gfx/material_block.png"
+    ui_description="Hold fire to place the stored material."
+    preferred_inventory="QUICK" >
+  </ItemComponent>
+
+  <AbilityComponent
+    ui_name="Material block"
+    throw_as_item="0"
+    click_to_use="0" >
+    <gun_config deck_capacity="0" >
+    </gun_config>
+  </AbilityComponent>
+
+  <UIInfoComponent
+    _tags="enabled_in_world"
+    name="Material block" >
+  </UIInfoComponent>
+
+  <SpriteComponent
+    _tags="item,enabled_in_world,enabled_in_hand"
+    image_file="mods/wand_painter/files/items/gfx/material_block.png"
+    offset_x="5"
+    offset_y="5"
+    z_index="-1.5" >
+  </SpriteComponent>
+
+  <VelocityComponent
+    _tags="enabled_in_world"
+    gravity_y="400"
+    air_friction="0.55"
+    terminal_velocity="1000" >
+  </VelocityComponent>
+
+  <SimplePhysicsComponent
+    _tags="enabled_in_world" >
+  </SimplePhysicsComponent>
+
+  <HitboxComponent
+    _tags="enabled_in_world"
+    aabb_min_x="-4"
+    aabb_min_y="-4"
+    aabb_max_x="4"
+    aabb_max_y="4"
+    is_enemy="0"
+    is_item="1"
+    is_player="0" >
+  </HitboxComponent>
+
+  <VariableStorageComponent
+    name="material_name"
+    value_string="" >
+  </VariableStorageComponent>
+
+  <VariableStorageComponent
+    name="amount"
+    value_int="0" >
+  </VariableStorageComponent>
+
+  <LuaComponent
+    script_source_file="mods/wand_painter/files/items/block.lua"
+    execute_every_n_frame="2"
+    vm_type="ONE_PER_COMPONENT_INSTANCE" >
+  </LuaComponent>
+</Entity>
