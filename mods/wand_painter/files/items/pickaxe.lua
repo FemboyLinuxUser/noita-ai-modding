@@ -3,7 +3,6 @@ dofile_once("mods/wand_painter/files/materials.lua")
 
 local RANGE = 48
 local PROBE_INTERVAL = 12
-local last_probe_frame = -1000
 
 local function spawn_probe(terrain_material, x, y)
   local probe = EntityLoad("mods/wand_painter/files/entities/material_probe.xml", x, y)
@@ -34,6 +33,8 @@ local function update_pickaxe()
   if not active or not player or not wp_fire_down(player) then return end
 
   local frame = GameGetFrameNum()
+  local _, stored_probe_frame = wp_get_var(item, "last_probe_frame")
+  local last_probe_frame = tonumber(stored_probe_frame) or -1000
   if frame - last_probe_frame < PROBE_INTERVAL then return end
 
   local mx, my = wp_mouse_world(player)
@@ -55,7 +56,7 @@ local function update_pickaxe()
   end
   if not did_hit then return end
 
-  last_probe_frame = frame
+  wp_set_var(item, "last_probe_frame", "", frame)
   for _, entry in ipairs(WP_MATERIALS) do
     spawn_probe(entry.terrain, hit_x, hit_y)
   end

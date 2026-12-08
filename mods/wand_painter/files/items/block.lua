@@ -2,7 +2,6 @@ dofile_once("data/scripts/lib/utilities.lua")
 dofile_once("mods/wand_painter/files/materials.lua")
 
 local USE_INTERVAL = 7
-local last_use_frame = -1000
 
 local function update_block()
   local item = GetUpdatedEntityID()
@@ -20,8 +19,9 @@ local function update_block()
   if not active or not player or not wp_fire_down(player) then return end
 
   local frame = GameGetFrameNum()
+  local _, stored_use_frame = wp_get_var(item, "last_use_frame")
+  local last_use_frame = tonumber(stored_use_frame) or -1000
   if frame - last_use_frame < USE_INTERVAL then return end
-  last_use_frame = frame
 
   local mx, my = wp_mouse_world(player)
   if not mx then return end
@@ -38,6 +38,7 @@ local function update_block()
   end
 
   GameCreateParticle(material_name, mx, my, removed, 12, -8, false, false, true)
+  wp_set_var(item, "last_use_frame", "", frame)
 
   amount = amount - removed
   wp_set_var(item, "amount", "", amount)
