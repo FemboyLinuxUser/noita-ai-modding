@@ -1,4 +1,4 @@
-<Entity tags="teleportable_NOT,item">
+<Entity tags="hittable,teleportable_NOT,item,item_pickup">
   <ItemComponent
     _tags="enabled_in_world"
     item_name="Material block"
@@ -65,6 +65,7 @@
   </VariableStorageComponent>
 
   <LuaComponent
+    _tags="enabled_in_hand"
     script_source_file="mods/wand_painter/files/items/block.lua"
     execute_every_n_frame="2"
     vm_type="ONE_PER_COMPONENT_INSTANCE" >

@@ -15,8 +15,10 @@ local function update_block()
     return
   end
 
-  local active, player = wp_item_is_active(item)
-  if not active or not player or not wp_fire_down(player) then return end
+  -- The LuaComponent is tagged enabled_in_hand, so reaching this point means
+  -- the item is the currently held one; querying Inventory2Component here is fragile.
+  local player = wp_get_player()
+  if not player or not wp_fire_down(player) then return end
 
   local frame = GameGetFrameNum()
   local _, stored_use_frame = wp_get_var(item, "last_use_frame")

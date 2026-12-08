@@ -3,6 +3,7 @@ dofile_once("data/scripts/lib/utilities.lua")
 WP_MATERIALS = {
   { inventory = "grass", terrain = "grass" },
   { inventory = "soil", terrain = "soil" },
+  { inventory = "wood_loose", terrain = "wood_static", label = "wood" },
   { inventory = "rock_loose", terrain = "rock_static", label = "rock" },
   { inventory = "coal", terrain = "coal_static" },
   { inventory = "gold", terrain = "gold_static" },
@@ -22,6 +23,15 @@ for _, entry in ipairs(WP_MATERIALS) do
       WP_PROBE_MATERIALS[#WP_PROBE_MATERIALS + 1] = material_name
     end
   end
+end
+
+-- The starting arena shell is temple brick rather than one of the terrain
+-- layers. Let the pickaxe remove it and credit it as ordinary rock without
+-- adding a duplicate rock row to the material GUI.
+WP_TERRAIN_TO_INVENTORY["templebrick_static"] = "rock_loose"
+if not probe_material_seen["templebrick_static"] then
+  probe_material_seen["templebrick_static"] = true
+  WP_PROBE_MATERIALS[#WP_PROBE_MATERIALS + 1] = "templebrick_static"
 end
 
 function wp_log(msg)
