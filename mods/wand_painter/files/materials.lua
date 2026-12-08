@@ -170,9 +170,14 @@ end
 function wp_inventory_item_at_slot(player, slot_x, slot_y)
   slot_y = slot_y or 0
   for _, item in ipairs(GameGetAllInventoryItems(player) or {}) do
-    local x, y = wp_item_inventory_slot(item)
-    if x == slot_x and y == slot_y then
-      return item
+    -- GameGetAllInventoryItems also returns backpack contents. Quick and full
+    -- inventory slots use overlapping coordinates, so only quick children count here.
+    local parent = EntityGetParent(item)
+    if EntityGetName(parent) == "inventory_quick" then
+      local x, y = wp_item_inventory_slot(item)
+      if x == slot_x and y == slot_y then
+        return item
+      end
     end
   end
   return nil
