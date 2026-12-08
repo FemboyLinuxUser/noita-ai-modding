@@ -12,8 +12,16 @@ WP_MATERIALS = {
 }
 
 WP_TERRAIN_TO_INVENTORY = {}
+WP_PROBE_MATERIALS = {}
+local probe_material_seen = {}
 for _, entry in ipairs(WP_MATERIALS) do
   WP_TERRAIN_TO_INVENTORY[entry.terrain] = entry.inventory
+  for _, material_name in ipairs({ entry.terrain, entry.inventory }) do
+    if not probe_material_seen[material_name] then
+      probe_material_seen[material_name] = true
+      WP_PROBE_MATERIALS[#WP_PROBE_MATERIALS + 1] = material_name
+    end
+  end
 end
 
 function wp_log(msg)

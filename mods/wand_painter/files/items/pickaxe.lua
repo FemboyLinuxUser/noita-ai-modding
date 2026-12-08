@@ -57,8 +57,8 @@ local function update_pickaxe()
   if not did_hit then return end
 
   wp_set_var(item, "last_probe_frame", "", frame)
-  for _, entry in ipairs(WP_MATERIALS) do
-    spawn_probe(entry.terrain, hit_x, hit_y)
+  for _, material_name in ipairs(WP_PROBE_MATERIALS) do
+    spawn_probe(material_name, hit_x, hit_y)
   end
   wp_log(("pickaxe probing %.1f, %.1f"):format(hit_x, hit_y))
 end
