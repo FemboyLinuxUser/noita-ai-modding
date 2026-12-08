@@ -1,0 +1,28 @@
+<Entity name="wand_painter_fountain" tags="wand_painter_fountain">
+  <ParticleEmitterComponent
+    emitted_material_name="water"
+    emit_cosmetic_particles="1"
+    create_real_particles="0"
+    collide_with_grid="1"
+    count_min="3"
+    count_max="6"
+    x_pos_offset_min="-1"
+    x_pos_offset_max="1"
+    x_vel_min="-18"
+    x_vel_max="18"
+    y_vel_min="-170"
+    y_vel_max="-120"
+    gravity.y="200"
+    lifetime_min="1.2"
+    lifetime_max="1.8"
+    emission_interval_min_frames="1"
+    emission_interval_max_frames="2"
+    is_emitting="1" >
+  </ParticleEmitterComponent>
+  <LightComponent
+    radius="96"
+    r="120"
+    g="180"
+    b="255" >
+  </LightComponent>
+</Entity>
