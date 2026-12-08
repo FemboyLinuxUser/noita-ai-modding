@@ -72,9 +72,9 @@ function wp_material_count(inventory, material_name)
   local comp = EntityGetFirstComponentIncludingDisabled(inventory, "MaterialInventoryComponent")
   if not comp then return 0 end
   local material_id = CellFactory_GetType(material_name)
-  local size = ComponentGetVectorSize(comp, "count_per_material_type", "int") or 0
+  local size = ComponentGetVectorSize(comp, "count_per_material_type", "float") or 0
   if material_id < 0 or material_id >= size then return 0 end
-  return tonumber(ComponentGetVectorValue(comp, "count_per_material_type", "int", material_id)) or 0
+  return tonumber(ComponentGetVectorValue(comp, "count_per_material_type", "float", material_id)) or 0
 end
 
 function wp_add_material(inventory, material_name, amount)
