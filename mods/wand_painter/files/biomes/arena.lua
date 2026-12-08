@@ -51,14 +51,13 @@ end
 
 local BUILDING_ENTITIES = {
   "data/entities/buildings/statue.xml",
+  "data/entities/buildings/statue_hand_1.xml",
+  "data/entities/buildings/statue_hand_2.xml",
+  "data/entities/buildings/statue_hand_3.xml",
   "data/entities/buildings/altar.xml",
   "data/entities/buildings/chest_steel.xml",
-  "data/entities/buildings/hpcrystal.xml",
-  "data/entities/buildings/snowcrystal.xml",
-  "data/entities/buildings/receptacle_water.xml",
-  "data/entities/buildings/receptacle_oil.xml",
-  "data/entities/buildings/racing_cart.xml",
-  "data/entities/buildings/hourglass_music.xml",
+  "data/entities/buildings/chest_light.xml",
+  "data/entities/buildings/chest_dark.xml",
 }
 
 local BUILDING_PIXEL_SCENES = {
