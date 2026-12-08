@@ -19,7 +19,7 @@ local function spawn_probe(terrain_material, x, y)
       material2 = material_id,
       look_for_failure = false,
       count_min = 1,
-      always_check_fullness = false,
+      always_check_fullness = true,
       kill_after_message = true,
     })
   end
@@ -57,6 +57,7 @@ local function update_pickaxe()
   if not did_hit then return end
 
   wp_set_var(item, "last_probe_frame", "", frame)
+  GameCreateParticle("spark", hit_x, hit_y, 2, 0, -12, true, false, true)
   for _, material_name in ipairs(WP_PROBE_MATERIALS) do
     spawn_probe(material_name, hit_x, hit_y)
   end

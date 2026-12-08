@@ -12,6 +12,7 @@
 
   <AbilityComponent
     ui_name="Material pickaxe"
+    sprite_file="mods/wand_painter/files/items/gfx/pickaxe_sprite.xml"
     throw_as_item="0"
     click_to_use="0" >
     <gun_config deck_capacity="0" >
@@ -25,9 +26,9 @@
 
   <SpriteComponent
     _tags="item,enabled_in_world,enabled_in_hand"
-    image_file="mods/wand_painter/files/items/gfx/pickaxe.png"
-    offset_x="6"
-    offset_y="6"
+    image_file="mods/wand_painter/files/items/gfx/pickaxe_sprite.xml"
+    rect_animation="default"
+    next_rect_animation="default"
     z_index="-1.5" >
   </SpriteComponent>
 
@@ -49,7 +50,7 @@
     aabb_max_x="5"
     aabb_max_y="5"
     is_enemy="0"
-    is_item="1"
+    is_item="0"
     is_player="0" >
   </HitboxComponent>
 

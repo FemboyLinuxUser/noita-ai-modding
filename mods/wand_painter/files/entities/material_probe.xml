@@ -8,7 +8,7 @@
     material2="air"
     look_for_failure="0"
     count_min="1"
-    always_check_fullness="0"
+    always_check_fullness="1"
     kill_after_message="1" >
   </MaterialAreaCheckerComponent>
 
@@ -19,6 +19,6 @@
   </LuaComponent>
 
   <LifetimeComponent
-    lifetime="8" >
+    lifetime="12" >
   </LifetimeComponent>
 </Entity>

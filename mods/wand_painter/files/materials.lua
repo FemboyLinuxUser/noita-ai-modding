@@ -75,8 +75,20 @@ function wp_ensure_material_inventory(player)
   return inventory
 end
 
+local function wp_count_var_name(material_name)
+  return "wp_count_" .. material_name
+end
+
 function wp_material_count(inventory, material_name)
   if not inventory or inventory == 0 then return 0 end
+
+  -- Keep a mirrored count in VariableStorage: count_per_material_type is a
+  -- custom double-vector whose runtime access is unreliable in some game versions.
+  local _, shadow_count = wp_get_var(inventory, wp_count_var_name(material_name))
+  if shadow_count ~= nil then
+    return tonumber(shadow_count) or 0
+  end
+
   local comp = EntityGetFirstComponentIncludingDisabled(inventory, "MaterialInventoryComponent")
   if not comp then return 0 end
   local material_id = CellFactory_GetType(material_name)
@@ -88,7 +100,9 @@ end
 function wp_add_material(inventory, material_name, amount)
   amount = math.floor(tonumber(amount) or 0)
   if not inventory or inventory == 0 or amount <= 0 then return end
+  local before = wp_material_count(inventory, material_name)
   AddMaterialInventoryMaterial(inventory, material_name, amount)
+  wp_set_var(inventory, wp_count_var_name(material_name), "", before + amount)
 end
 
 -- RemoveMaterialInventoryMaterial removes the whole material stack, so partial
@@ -104,6 +118,7 @@ function wp_remove_material(inventory, material_name, amount)
   if remainder > 0 then
     AddMaterialInventoryMaterial(inventory, material_name, remainder)
   end
+  wp_set_var(inventory, wp_count_var_name(material_name), "", remainder)
   return taken
 end
 
@@ -121,7 +136,10 @@ end
 
 function wp_fire_down(player)
   local controls = player and EntityGetFirstComponentIncludingDisabled(player, "ControlsComponent")
-  return controls and ComponentGetValue2(controls, "mButtonDownFire") == true
+  if not controls or ComponentGetValue2(controls, "enabled") == false then return false end
+  if InputIsMouseButtonDown ~= nil and InputIsMouseButtonDown(1) then return true end
+  return ComponentGetValue2(controls, "mButtonDownFire") == true
+    or ComponentGetValue2(controls, "mButtonDownLeftClick") == true
 end
 
 local mouse_gui
