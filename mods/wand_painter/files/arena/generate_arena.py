@@ -109,6 +109,31 @@ def ui():
         checker[i * 10 + 9 - i] = 0xFFE03030
     write_png(os.path.join(FILES, "ui", "eraser.png"), 10, 10, checker)
 
+    material_icons = {
+        "grass": (58, 187, 48),
+        "soil": (96, 78, 45),
+        "wood_loose": (132, 82, 24),
+        "rock_loose": (147, 125, 88),
+        "coal": (80, 80, 82),
+        "gold": (235, 205, 1),
+        "oil": (59, 59, 60),
+        "sand": (235, 205, 0),
+        "water": (47, 110, 150),
+    }
+    for index, (name, (r, g, b)) in enumerate(material_icons.items()):
+        icon = []
+        for y in range(12):
+            for x in range(12):
+                border = x in (0, 11) or y in (0, 11)
+                edge = x in (1, 10) or y in (1, 10)
+                noise = ((x * 17 + y * 29 + index * 13) % 5) - 2
+                scale = 0.72 if border else 0.88 if edge else 1.0
+                rr = max(0, min(255, int((r + noise * 8) * scale)))
+                gg = max(0, min(255, int((g + noise * 8) * scale)))
+                bb = max(0, min(255, int((b + noise * 8) * scale)))
+                icon.append((255 << 24) | (rr << 16) | (gg << 8) | bb)
+        write_png(os.path.join(FILES, "ui", "material_icons", name + ".png"), 12, 12, icon)
+
 
 if __name__ == "__main__":
     arena()

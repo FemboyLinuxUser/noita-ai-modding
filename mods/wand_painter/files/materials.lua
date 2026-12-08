@@ -1,15 +1,15 @@
 dofile_once("data/scripts/lib/utilities.lua")
 
 WP_MATERIALS = {
-  { inventory = "grass", terrain = "grass" },
-  { inventory = "soil", terrain = "soil" },
-  { inventory = "wood_loose", terrain = "wood_static", label = "wood" },
-  { inventory = "rock_loose", terrain = "rock_static", label = "rock" },
-  { inventory = "coal", terrain = "coal_static" },
-  { inventory = "gold", terrain = "gold_static" },
-  { inventory = "oil", terrain = "oil" },
-  { inventory = "sand", terrain = "sand_static" },
-  { inventory = "water", terrain = "water" },
+  { inventory = "grass", terrain = "grass", color = { 58, 187, 48 } },
+  { inventory = "soil", terrain = "soil", color = { 96, 78, 45 } },
+  { inventory = "wood_loose", terrain = "wood_static", label = "wood", color = { 132, 82, 24 } },
+  { inventory = "rock_loose", terrain = "rock_static", label = "rock", color = { 147, 125, 88 } },
+  { inventory = "coal", terrain = "coal_static", color = { 80, 80, 82 } },
+  { inventory = "gold", terrain = "gold_static", color = { 235, 205, 1 } },
+  { inventory = "oil", terrain = "oil", color = { 59, 59, 60 } },
+  { inventory = "sand", terrain = "sand_static", color = { 235, 205, 0 } },
+  { inventory = "water", terrain = "water", color = { 47, 110, 150 } },
 }
 
 WP_TERRAIN_TO_INVENTORY = {}
@@ -132,6 +132,41 @@ function wp_remove_material(inventory, material_name, amount)
   return taken
 end
 
+-- Blocks created before block ownership moved out of the material inventory
+-- were still backed by that inventory. Convert such a block once: move as much
+-- backing as actually remains into the block and shrink or remove unbacked excess.
+function wp_migrate_legacy_block(player, item)
+  local _, charged = wp_get_var(item, "inventory_charged")
+  if charged ~= nil then return true end
+
+  local material_name = wp_get_var(item, "material_name")
+  local _, amount = wp_get_var(item, "amount")
+  amount = tonumber(amount) or 0
+  if not material_name or material_name == "" then
+    return true
+  end
+  if amount <= 0 then
+    wp_set_var(item, "inventory_charged", "", 1)
+    EntityKill(item)
+    return false
+  end
+
+  local inventory = wp_ensure_material_inventory(player)
+  local backed = math.min(amount, wp_material_count(inventory, material_name))
+  if backed > 0 then
+    wp_remove_material(inventory, material_name, backed)
+  end
+  wp_set_var(item, "amount", "", backed)
+  wp_set_var(item, "inventory_charged", "", 1)
+  if backed <= 0 then
+    wp_log(("legacy material block %d has no backed %s left, removing"):format(item, material_name))
+    EntityKill(item)
+    return false
+  end
+  wp_log(("migrated legacy material block %d with %d backed %s"):format(item, backed, material_name))
+  return true
+end
+
 function wp_active_item(player)
   if not player or player == 0 then return 0 end
   local inv = EntityGetFirstComponentIncludingDisabled(player, "Inventory2Component")
@@ -142,6 +177,72 @@ end
 function wp_item_is_active(item)
   local player = wp_get_player()
   return player and wp_active_item(player) == item, player
+end
+
+function wp_item_inventory_slot(item)
+  local comp = item and EntityGetFirstComponentIncludingDisabled(item, "ItemComponent")
+  if not comp then return nil, nil end
+  local ok, x, y = pcall(ComponentGetValue2, comp, "inventory_slot")
+  if ok then return tonumber(x), tonumber(y) end
+
+  local members = ComponentGetMembers(comp)
+  if members then
+    return tonumber(members["inventory_slot.x"]), tonumber(members["inventory_slot.y"])
+  end
+  return nil, nil
+end
+
+function wp_set_item_inventory_slot(item, slot_x, slot_y)
+  local comp = item and EntityGetFirstComponentIncludingDisabled(item, "ItemComponent")
+  if not comp then return false end
+  local ok = pcall(ComponentSetValue2, comp, "inventory_slot", slot_x, slot_y or 0)
+  if not ok then
+    ok = pcall(ComponentSetValueVector2, comp, "inventory_slot", slot_x, slot_y or 0)
+  end
+  return ok
+end
+
+function wp_inventory_item_at_slot(player, slot_x, slot_y)
+  slot_y = slot_y or 0
+  for _, item in ipairs(GameGetAllInventoryItems(player) or {}) do
+    -- GameGetAllInventoryItems also returns backpack contents. Quick and full
+    -- inventory slots use overlapping coordinates, so only quick children count here.
+    local parent = EntityGetParent(item)
+    if EntityGetName(parent) == "inventory_quick" then
+      local x, y = wp_item_inventory_slot(item)
+      if x == slot_x and y == slot_y then
+        return item
+      end
+    end
+  end
+  return nil
+end
+
+function wp_world_to_gui(gui, world_x, world_y)
+  local screen_w, screen_h = GuiGetScreenDimensions(gui)
+  local camera_x, camera_y, camera_w, camera_h = GameGetCameraBounds()
+  if not screen_w or screen_w == 0 or not screen_h or screen_h == 0
+    or not camera_w or camera_w == 0 or not camera_h or camera_h == 0 then
+    return nil, nil
+  end
+  return (world_x - camera_x) / camera_w * screen_w, (world_y - camera_y) / camera_h * screen_h
+end
+
+function wp_mouse_gui(gui)
+  local ok, world_x, world_y = pcall(DEBUG_GetMouseWorld)
+  if ok and world_x and world_y then
+    local gui_x, gui_y = wp_world_to_gui(gui, world_x, world_y)
+    if gui_x then return gui_x, gui_y end
+  end
+
+  -- Fallback used by EZMouse-style mods: the raw mouse coordinate is normally
+  -- reported in a 1280x720 logical screen regardless of the GUI resolution.
+  local raw_x, raw_y = InputGetMousePosOnScreen()
+  local screen_w, screen_h = GuiGetScreenDimensions(gui)
+  if raw_x and screen_w and screen_w ~= 0 then
+    return raw_x * screen_w / 1280, raw_y * screen_h / 720
+  end
+  return nil, nil
 end
 
 function wp_fire_down(player)

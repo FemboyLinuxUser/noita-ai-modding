@@ -22,13 +22,13 @@ biomes_xml:add_children(nxml.parse_many([[
 ModTextFileSetContent("data/biome/_biomes_all.xml", tostring(biomes_xml))
 
 -- Replace the vanilla world pixel scenes (mountain, lake, ...) with the arena only.
--- Arena: 480x256 scene at world (16, 128); the procedural biome fills the enlarged map around it.
+-- Arena: 480x256 scene at world (16, -296); its floor top is y=-64, level with the surface.
 ModTextFileSetContent("data/biome/_pixel_scenes.xml", [[
 <PixelScenes>
   <PixelSceneFiles>
   </PixelSceneFiles>
   <mBufferedPixelScenes>
-    <PixelScene DEBUG_RELOAD_ME="0" background_filename="" clean_area_before="1" colors_filename="" material_filename="mods/wand_painter/files/arena/arena.png" pos_x="16" pos_y="128" skip_biome_checks="1" skip_edge_textures="0" />
+    <PixelScene DEBUG_RELOAD_ME="0" background_filename="" clean_area_before="1" colors_filename="" material_filename="mods/wand_painter/files/arena/arena.png" pos_x="16" pos_y="-296" skip_biome_checks="1" skip_edge_textures="0" />
   </mBufferedPixelScenes>
 </PixelScenes>
 ]])

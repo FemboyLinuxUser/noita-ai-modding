@@ -58,11 +58,24 @@ local BUILDING_ENTITIES = {
   "data/entities/buildings/chest_steel.xml",
   "data/entities/buildings/chest_light.xml",
   "data/entities/buildings/chest_dark.xml",
+  "data/entities/props/coalmine_structure_01.xml",
+  "data/entities/props/coalmine_structure_02.xml",
+  "data/entities/props/coalmine_i_structure_01.xml",
+  "data/entities/props/coalmine_i_structure_02.xml",
+  "data/entities/props/coalmine_large_structure_01.xml",
+  "data/entities/props/coalmine_large_structure_02.xml",
+  "data/entities/props/physics_cart.xml",
+  "data/entities/props/physics_minecart.xml",
+  "data/entities/props/furniture_wood_table.xml",
+  "data/entities/props/temple_statue_01.xml",
+  "data/entities/props/temple_statue_02.xml",
 }
 
 local BUILDING_PIXEL_SCENES = {
   "data/biome_impl/coalmine/shrine01.png",
   "data/biome_impl/coalmine/shrine02.png",
+  "data/biome_impl/coalmine/altar.png",
+  "data/biome_impl/coalmine/carthill.png",
 }
 
 -- The marker sits in the arena scene, but building x positions are randomized
@@ -71,17 +84,17 @@ local BUILDING_PIXEL_SCENES = {
 function spawn_random_buildings(x, y)
   local ok, err = pcall(function()
     SetRandomSeed(x + GameGetFrameNum(), y)
-    local count = Random(3, 6)
+    local count = Random(8, 12)
     print(("[wand_painter] spawning %d random buildings around %d, %d"):format(count, x, y))
 
     for i = 1, count do
-      local bx = x + Random(-1400, 1400)
-      local by = -20
-      local did_hit, _, surface_y = RaytraceSurfaces(bx, -320, bx, 420)
+      local bx = x + Random(-2400, 2400)
+      local by = -72
+      local did_hit, _, surface_y = RaytraceSurfaces(bx, -600, bx, 420)
       if did_hit then
         by = surface_y - 8
       end
-      if i == 1 and Random(1, 100) <= 45 then
+      if i <= 3 and Random(1, 100) <= 55 then
         local scene = BUILDING_PIXEL_SCENES[Random(1, #BUILDING_PIXEL_SCENES)]
         local loaded = pcall(LoadPixelScene, scene, "", bx, by - 32, "", true, true)
         print(("[wand_painter] building pixel scene %s at %d, %d (ok=%s)"):format(scene, bx, by, tostring(loaded)))
