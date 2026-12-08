@@ -388,7 +388,6 @@ function wand_editor_update()
   local screen_w, screen_h = GuiGetScreenDimensions(gui)
   if GuiButton(gui, new_id(), 4, screen_h - 14, editor_open and "[Close wand editor]" or "[Wand editor]") then
     editor_open = not editor_open
-    editing_wand = 0
     log("editor " .. (editor_open and "opened" or "closed"))
   end
 
