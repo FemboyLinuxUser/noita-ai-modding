@@ -1,0 +1,16 @@
+<Entity>
+
+  <Base file="mods/AdventureMode/files/portal_base.xml">
+
+    <TeleportComponent
+      target.x="5714"
+		  target.y="-692"
+    ></TeleportComponent>
+
+    <UIInfoComponent
+		  name="$adventure_mode_teleporter3"
+    ></UIInfoComponent>
+
+  </Base>
+
+</Entity>

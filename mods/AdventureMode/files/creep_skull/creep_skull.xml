@@ -1,0 +1,568 @@
+<Entity tags="ui_use_raw_name,skull_creep,miniboss" name="Undead Creep">
+
+	<LimbBossComponent
+		state = "1">
+	</LimbBossComponent>
+
+	<PhysicsAIComponent
+		_enabled="0"
+		target_vec_max_len="24.0"
+		force_coeff="8"
+		force_max="100"
+		force_balancing_coeff="0.9"
+		torque_coeff="50"
+		torque_balancing_coeff="1"
+		torque_max="50.0"
+		damage_deactivation_probability="0"
+		damage_deactivation_time_min="2"
+		damage_deactivation_time_max="10" >
+	</PhysicsAIComponent>
+
+	<PhysicsBodyComponent 
+		_enabled="0" 
+		force_add_update_areas="1"
+		allow_sleep="1" 
+		angular_damping="0.02" 
+		fixed_rotation="1" 
+		is_bullet="0" 
+		linear_damping="0"  >
+	</PhysicsBodyComponent>
+
+	<PhysicsShapeComponent
+		is_circle="1"
+		radius_x="25"
+		radius_y="25"
+		friction="0.0"
+		restitution="0.3">
+	</PhysicsShapeComponent>
+	
+	<Base file="data/entities/base_enemy_flying.xml" >
+		<AnimalAIComponent 
+			_enabled="0" 
+			escape_if_damaged_probability="0"
+			food_material="blood"
+			attack_ranged_enabled="1"
+			attack_ranged_frames_between="60"
+			attack_ranged_entity_file="mods/AdventureMode/files/creep_skull/orb_creep.xml"
+			attack_ranged_entity_count_min="5"
+			attack_ranged_entity_count_max="5"
+			attack_ranged_action_frame="3"
+			attack_ranged_min_distance="0" 
+    		attack_ranged_max_distance="300" 
+			attack_ranged_offset_y="5"
+			attack_ranged_offset_x="20"
+			attack_melee_enabled="0" 
+			attack_melee_damage_min="0.4" 
+			attack_melee_damage_max="0.7"
+			attack_melee_max_distance="27"
+			attack_melee_action_frame="3"
+			attack_dash_enabled="0"
+			attack_dash_distance="10"
+			attack_dash_damage="0"
+			creature_detection_range_x="650"
+			creature_detection_range_y="650"
+			can_fly="1"
+			needs_food="0"
+			>
+		</AnimalAIComponent>
+
+	<DamageModelComponent 
+		_enabled="1"
+		hp="60" 
+		air_needed="0" 
+		falling_damages="0" 
+		fire_damage_amount="0.2" 
+		fire_probability_of_ignition="0" 
+		blood_material=""
+		blood_spray_material=""
+		is_on_fire="0" 
+		materials_damage="1" 
+		materials_how_much_damage="0.00001" 
+		materials_that_damage="lava" 
+		ragdoll_filenames_file=""
+		materials_create_messages="0" 
+        ragdoll_material="bone"
+		ragdoll_offset_y="-9"
+		ragdoll_offset_x="8"
+		create_ragdoll="1"
+		ragdollify_child_entity_sprites="1" 
+		ragdollify_root_angular_damping="2"
+		>
+		<damage_multipliers
+			fire="1" 
+			drill="1"
+			slice="1"
+			melee="1"
+			projectile="1"
+			radioactive="1"
+			explosion="1"
+			electricity="1"
+			poison="1"
+			physics_hit="1"	>
+		</damage_multipliers>
+	</DamageModelComponent>
+
+		<SpriteComponent 
+			image_file="mods/AdventureMode/files/creep_skull/creep_skull_sprite.xml" 
+			offset_x="0"
+			offset_y="0">
+		</SpriteComponent>
+
+		<PathFindingComponent
+			distance_to_reach_node_x="40"
+			distance_to_reach_node_y="40"
+			can_jump="0"
+			can_fly="1" 
+			can_swim_on_surface="1"
+		    can_dive="1"
+			space_required="5">
+		</PathFindingComponent>
+
+		<PathFindingGridMarkerComponent
+			marker_work_flag="24" >
+		</PathFindingGridMarkerComponent>
+		
+		<GenomeDataComponent 
+			herd_id="slimes"
+			food_chain_rank="1"
+			is_predator="1" >
+		</GenomeDataComponent>
+		
+		<CharacterPlatformingComponent 
+			fly_speed_change_spd="0.8"
+			fly_velocity_x="200" 
+			accel_x="0.03" 
+			jump_velocity_y="-12" 
+			run_velocity="17"  >
+		</CharacterPlatformingComponent>
+
+		<CameraBoundComponent
+			_enabled="0"
+			max_count="30"
+			distance="160000"
+			>
+		</CameraBoundComponent>
+		
+		<HitboxComponent 
+			_enabled="1" 
+			aabb_max_x="25" 
+			aabb_max_y="25" 
+			aabb_min_x="-25" 
+			aabb_min_y="-25"
+			>
+		</HitboxComponent>
+
+		<ItemChestComponent level="4" enemy_drop="1" > </ItemChestComponent>
+
+		<CharacterDataComponent
+			collision_aabb_min_x="-5" 
+			collision_aabb_max_x="5" 
+			collision_aabb_min_y="-28" 
+			collision_aabb_max_y="1"
+			mass="0.7"
+			>
+		</CharacterDataComponent>
+
+	</Base>
+	
+	<SpriteComponent 
+		_tags="health_bar_back,ui,no_hitbox" 
+		_enabled="1" 
+		alpha="1" 
+		has_special_scale="1" 
+		image_file="data/ui_gfx/health_slider_back.png" 
+		is_text_sprite="0" 
+		next_rect_animation="" 
+		offset_x="12" 
+		offset_y="35" 
+		rect_animation="" 
+		special_scale_x="1" 
+		special_scale_y="1" 
+		ui_is_parent="0" 
+		update_transform="1" 
+		update_transform_rotation="0"
+		visible="1" 
+		z_index="-9000"
+		 >
+	</SpriteComponent>
+
+	<SpriteComponent 
+		_tags="health_bar,ui,no_hitbox" 
+		_enabled="1" 
+		alpha="1" 
+		has_special_scale="1" 
+		image_file="data/ui_gfx/health_slider_front.png" 
+		is_text_sprite="0" 
+		next_rect_animation="" 
+		offset_x="11" 
+		offset_y="35" 
+		rect_animation="" 
+		update_transform_rotation="0"
+		special_scale_x="1" 
+		special_scale_y="1" 
+		ui_is_parent="0" 
+		update_transform="1" 
+		visible="1" 
+		z_index="-9000"
+		 >
+	</SpriteComponent>
+
+	<HealthBarComponent
+		gui="0"
+		in_world="1"
+	>
+	</HealthBarComponent>
+	
+		<LuaComponent
+		script_death="mods/AdventureMode/files/creep_skull/death_cutscene.lua"
+		>
+	</LuaComponent>
+	
+	<SpriteComponent 
+        _tags="character" 
+		_enabled="1" 
+		alpha="1" 
+		image_file="mods/AdventureMode/files/creep_skull/creep_skull_emissive.xml"
+		offset_x="0" 
+		offset_y="0"
+		emissive="1"
+        additive="1"
+		next_rect_animation="" 
+		rect_animation="stand" 
+		 >
+	</SpriteComponent>
+	
+    <MusicEnergyAffectorComponent
+    	energy_target="1">
+    </MusicEnergyAffectorComponent>
+	
+	<AudioLoopComponent
+		file="data/audio/Desktop/animals.snd"
+		event_name="animals/worm/movement_loop_big"
+		set_speed_parameter="1"
+		auto_play="1">
+	</AudioLoopComponent>
+	
+	<LuaComponent
+		script_source_file="mods/AdventureMode/files/creep_skull/reset_health_on_player_death.lua"
+		execute_every_n_frame="5"
+	></LuaComponent>
+	
+	<Entity tags="mortal,teleportable_NOT,homing_target,enemy,worm,glue_NOT" name="Body">
+
+		<InheritTransformComponent/>
+			
+		<WormComponent
+			acceleration="1.5"
+			gravity="0"
+			tail_gravity="75"
+			part_distance="20"
+			ground_check_offset="8"
+			hitbox_radius="60"
+			target_kill_radius="10"
+			target_kill_ragdoll_force="10"
+			ragdoll_filename=""
+			bite_damage="0"
+			eat_anim_wait_mult="0.05"
+			jump_cam_shake="6" 
+			>
+		</WormComponent>
+		
+		<SpriteComponent 
+			_enabled="1" 
+			alpha="0" 
+			image_file="mods/AdventureMode/files/creep_skull/creep_vertebra.png" 
+			rect_animation="eat" 
+			next_rect_animation="eat" 
+			offset_x="29" 
+			offset_y="20" 
+			update_transform="0"
+			 >
+		</SpriteComponent>
+
+		<SpriteComponent 
+			_enabled="1" 
+			alpha="1" 
+			image_file="mods/AdventureMode/files/creep_skull/creep_vertebra.png" 
+			rect_animation="eat" 
+			next_rect_animation="eat" 
+			offset_x="29" 
+			offset_y="20" 
+			update_transform="0"
+			 >
+		</SpriteComponent>
+
+		<SpriteComponent 
+			_enabled="1" 
+			alpha="1" 
+			image_file="mods/AdventureMode/files/creep_skull/creep_vertebra.png" 
+			rect_animation="eat" 
+			next_rect_animation="eat" 
+			offset_x="29" 
+			offset_y="20" 
+			update_transform="0"
+			 >
+		</SpriteComponent>
+
+		<SpriteComponent 
+			_enabled="1" 
+			alpha="1" 
+			image_file="mods/AdventureMode/files/creep_skull/creep_vertebra.png" 
+			rect_animation="eat" 
+			next_rect_animation="eat" 
+			offset_x="29" 
+			offset_y="20" 
+			update_transform="0"
+			 >
+		</SpriteComponent>
+		
+		<SpriteComponent 
+			_enabled="1" 
+			alpha="1" 
+			image_file="mods/AdventureMode/files/creep_skull/creep_vertebra.png" 
+			rect_animation="eat" 
+			next_rect_animation="eat" 
+			offset_x="29" 
+			offset_y="20" 
+			update_transform="0"
+			 >
+		</SpriteComponent>
+		
+		<SpriteComponent 
+			_enabled="1" 
+			alpha="1" 
+			image_file="mods/AdventureMode/files/creep_skull/creep_vertebra.png" 
+			rect_animation="eat" 
+			next_rect_animation="eat" 
+			offset_x="29" 
+			offset_y="20" 
+			update_transform="0"
+			 >
+		</SpriteComponent>
+		
+		<SpriteComponent 
+			_enabled="1" 
+			alpha="1" 
+			image_file="mods/AdventureMode/files/creep_skull/creep_vertebra.png" 
+			rect_animation="eat" 
+			next_rect_animation="eat" 
+			offset_x="29" 
+			offset_y="20" 
+			update_transform="0"
+			 >
+		</SpriteComponent>
+		
+		<SpriteComponent 
+			_enabled="1" 
+			alpha="1" 
+			image_file="mods/AdventureMode/files/creep_skull/creep_vertebra.png" 
+			rect_animation="eat" 
+			next_rect_animation="eat" 
+			offset_x="29" 
+			offset_y="20" 
+			update_transform="0"
+			 >
+		</SpriteComponent>
+		
+		<SpriteComponent 
+			_enabled="1" 
+			alpha="1" 
+			image_file="mods/AdventureMode/files/creep_skull/creep_vertebra.png" 
+			rect_animation="eat" 
+			next_rect_animation="eat" 
+			offset_x="29" 
+			offset_y="20" 
+			update_transform="0"
+			 >
+		</SpriteComponent>
+		
+		<SpriteComponent 
+			_enabled="1" 
+			alpha="1" 
+			image_file="mods/AdventureMode/files/creep_skull/creep_vertebra.png" 
+			rect_animation="eat" 
+			next_rect_animation="eat" 
+			offset_x="29" 
+			offset_y="20" 
+			update_transform="0"
+			 >
+		</SpriteComponent>
+		
+		<SpriteComponent 
+			_enabled="1" 
+			alpha="1" 
+			image_file="mods/AdventureMode/files/creep_skull/creep_vertebra.png" 
+			rect_animation="eat" 
+			next_rect_animation="eat" 
+			offset_x="29" 
+			offset_y="20" 
+			update_transform="0"
+			 >
+		</SpriteComponent>
+		
+		<SpriteComponent 
+			_enabled="1" 
+			alpha="1" 
+			image_file="mods/AdventureMode/files/creep_skull/creep_vertebra.png" 
+			rect_animation="eat" 
+			next_rect_animation="eat" 
+			offset_x="29" 
+			offset_y="20" 
+			update_transform="0"
+			 >
+		</SpriteComponent>
+		
+		<SpriteComponent 
+			_enabled="1" 
+			alpha="1" 
+			image_file="mods/AdventureMode/files/creep_skull/creep_vertebra.png" 
+			rect_animation="eat" 
+			next_rect_animation="eat" 
+			offset_x="29" 
+			offset_y="20" 
+			update_transform="0"
+			 >
+		</SpriteComponent>
+		
+		<SpriteComponent 
+			_enabled="1" 
+			alpha="1" 
+			image_file="mods/AdventureMode/files/creep_skull/creep_vertebra.png" 
+			rect_animation="eat" 
+			next_rect_animation="eat" 
+			offset_x="29" 
+			offset_y="20" 
+			update_transform="0"
+			 >
+		</SpriteComponent>
+		
+		<SpriteComponent 
+			_enabled="1" 
+			alpha="1" 
+			image_file="mods/AdventureMode/files/creep_skull/creep_vertebra.png" 
+			rect_animation="eat" 
+			next_rect_animation="eat" 
+			offset_x="29" 
+			offset_y="20" 
+			update_transform="0"
+			 >
+		</SpriteComponent>
+		
+		<SpriteComponent 
+			_enabled="1" 
+			alpha="1" 
+			image_file="mods/AdventureMode/files/creep_skull/creep_vertebra.png" 
+			rect_animation="eat" 
+			next_rect_animation="eat" 
+			offset_x="29" 
+			offset_y="20" 
+			update_transform="0"
+			 >
+		</SpriteComponent>
+
+		<SpriteComponent 
+			_enabled="1" 
+			alpha="1" 
+			image_file="mods/AdventureMode/files/creep_skull/creep_vertebra_end.png" 
+			rect_animation="eat" 
+			next_rect_animation="eat" 
+			offset_x="23" 
+			offset_y="20" 
+			update_transform="0"
+			 >
+		</SpriteComponent>
+
+
+		<SpriteStainsComponent
+			fade_stains_towards_srite_top="0"
+			sprite_id="0">
+		</SpriteStainsComponent>
+			
+		<SpriteStainsComponent
+			fade_stains_towards_srite_top="0"
+			sprite_id="1">
+		</SpriteStainsComponent>
+
+		<SpriteStainsComponent
+			fade_stains_towards_srite_top="0"
+			sprite_id="2">
+		</SpriteStainsComponent>
+
+		<SpriteStainsComponent
+			fade_stains_towards_srite_top="0"
+			sprite_id="3">
+		</SpriteStainsComponent>
+			
+		<SpriteStainsComponent
+			fade_stains_towards_srite_top="0"
+			sprite_id="4">
+		</SpriteStainsComponent>
+		
+		<SpriteStainsComponent
+			fade_stains_towards_srite_top="0"
+			sprite_id="5">
+		</SpriteStainsComponent>
+		
+		<SpriteStainsComponent
+			fade_stains_towards_srite_top="0"
+			sprite_id="6">
+		</SpriteStainsComponent>
+		
+		<SpriteStainsComponent
+			fade_stains_towards_srite_top="0"
+			sprite_id="7">
+		</SpriteStainsComponent>
+		
+		<SpriteStainsComponent
+			fade_stains_towards_srite_top="0"
+			sprite_id="8">
+		</SpriteStainsComponent>
+		
+		<SpriteStainsComponent
+			fade_stains_towards_srite_top="0"
+			sprite_id="9">
+		</SpriteStainsComponent>
+		
+		<SpriteStainsComponent
+			fade_stains_towards_srite_top="0"
+			sprite_id="10">
+		</SpriteStainsComponent>
+		
+		<SpriteStainsComponent
+			fade_stains_towards_srite_top="0"
+			sprite_id="11">
+		</SpriteStainsComponent>
+		
+		<SpriteStainsComponent
+			fade_stains_towards_srite_top="0"
+			sprite_id="12">
+		</SpriteStainsComponent>
+		
+		<SpriteStainsComponent
+			fade_stains_towards_srite_top="0"
+			sprite_id="13">
+		</SpriteStainsComponent>
+		
+		<SpriteStainsComponent
+			fade_stains_towards_srite_top="0"
+			sprite_id="14">
+		</SpriteStainsComponent>
+		
+		<SpriteStainsComponent
+			fade_stains_towards_srite_top="0"
+			sprite_id="15">
+		</SpriteStainsComponent>
+		
+		<SpriteStainsComponent
+			fade_stains_towards_srite_top="0"
+			sprite_id="16">
+		</SpriteStainsComponent>
+		
+		<!-- <LuaComponent
+			script_damage_received="data/scripts/kill_parent_on_death.lua"
+			>
+		</LuaComponent> -->
+		
+	</Entity>
+
+</Entity>

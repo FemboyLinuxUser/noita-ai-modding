@@ -1,0 +1,35 @@
+	<Mod
+		name="Noita Adventure Mode - Aloittaa"
+		description="This is a mod made by 
+Horscht, (Initial idea, coding, layout, puzzles, riddles)
+Keith Sammut, (Sprites and artwork, coding, layout, puzzles, later areas with boss and ending cutscene)
+The One The Only Spoopy Boi. (Golem portait, talking sounds for golem and funny skeletons)
+
+It features an entirely new Adventure game mode for Noita.
+To play it, you have to subscribe to the mod and it will show up as a button in the new game menu.
+
+BE SURE TO HAVE NO OTHER MODS ENABLED WHEN USING THIS MOD
+
+DO NOT USE RESTART WITH ACTIVE MODS ENABLED BUTTON FROM THE MOD MENU
+
+DO NOT SAVE AND QUIT WHILE RESPAWNING, MID CUTSCENE OR MID CONVERSATION BECAUSE THAT MIGHT SOFT LOCK YOU
+
+also
+
+If you start a game with this mod enabled, and then save + quit (Leaving an Adventure Mode save game), then unsubscribe from the mod, and then try to launch Noita, it might just open for a second as a black window before closing before it even loads the menu.
+
+To fix, just resubscribe. This will let you go back into Noita, start a new game with a non-Adventure Mode Noita game mode, save + quit, then unsubscribe again.
+
+Thanks to Two Point, for allowing us to base the thumbnail on his everything to gold image!
+Big thanks to Halberd Fox for help with Russian translation support!
+And thanks to Slack for Japanese translation support!
+
+Check out my Steam workshop inventory for More Insane Mods:
+https://steamcommunity.com/profiles/76561198809979687/myworkshopfiles/
+
+You can Support my Work on https://ko-fi.com/hornedkey Thanks in advance!"
+		tags="game modes,total conversions,gameplay,Game,Mode,adventure,puzzle,puzzles,aloittaa,initiate,camel,desert,pyramid,prequel"
+		dont_upload_folders=""
+		dont_upload_files=""
+	> 
+	</Mod>
