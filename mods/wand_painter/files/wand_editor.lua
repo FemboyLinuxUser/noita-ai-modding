@@ -275,6 +275,8 @@ local function load_from_wand(wand)
   if px then
     pixels = px
     log(("loaded pixels from wand %d"):format(wand))
+  else
+    clear_pixels()
   end
 end
 
