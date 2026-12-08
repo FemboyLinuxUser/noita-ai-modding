@@ -25,14 +25,37 @@ local function spawn_probe(terrain_material, x, y)
   end
 end
 
+local function clear_pending_area(item, frame)
+  local _, clear_frame = wp_get_var(item, "pending_clear_frame")
+  clear_frame = tonumber(clear_frame) or -1
+  if clear_frame < 0 or frame < clear_frame then return end
+
+  local _, clear_x = wp_get_var(item, "pending_clear_x")
+  local _, clear_y = wp_get_var(item, "pending_clear_y")
+  clear_x = math.floor(tonumber(clear_x) or 0) - 1
+  clear_y = math.floor(tonumber(clear_y) or 0) - 1
+
+  -- The probes normally credit and remove the matching material first. This
+  -- delayed material-specific clear is the visible fallback if a checker fails.
+  local air_id = CellFactory_GetType("air")
+  for _, material_name in ipairs(WP_PROBE_MATERIALS) do
+    ConvertMaterialOnAreaInstantly(clear_x, clear_y, 3, 3, CellFactory_GetType(material_name), air_id, true, false)
+  end
+  wp_set_var(item, "pending_clear_frame", "", -1)
+end
+
 local function update_pickaxe()
   local item = GetUpdatedEntityID()
   if not item or item == 0 then return end
 
-  local active, player = wp_item_is_active(item)
-  if not active or not player or not wp_fire_down(player) then return end
-
   local frame = GameGetFrameNum()
+  clear_pending_area(item, frame)
+
+  -- The LuaComponent is tagged enabled_in_hand, so reaching this point means
+  -- the item is the currently held one; querying Inventory2Component here is fragile.
+  local player = wp_get_player()
+  if not player or not wp_fire_down(player) then return end
+
   local _, stored_probe_frame = wp_get_var(item, "last_probe_frame")
   local last_probe_frame = tonumber(stored_probe_frame) or -1000
   if frame - last_probe_frame < PROBE_INTERVAL then return end
@@ -61,6 +84,9 @@ local function update_pickaxe()
   for _, material_name in ipairs(WP_PROBE_MATERIALS) do
     spawn_probe(material_name, hit_x, hit_y)
   end
+  wp_set_var(item, "pending_clear_x", "", math.floor(hit_x))
+  wp_set_var(item, "pending_clear_y", "", math.floor(hit_y))
+  wp_set_var(item, "pending_clear_frame", "", frame + 2)
   wp_log(("pickaxe probing %.1f, %.1f"):format(hit_x, hit_y))
 end
 

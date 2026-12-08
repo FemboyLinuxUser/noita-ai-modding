@@ -4,6 +4,9 @@ dofile_once("mods/wand_painter/files/materials.lua")
 function material_area_checker_success(pos_x, pos_y)
   local ok, err = pcall(function()
     local probe = GetUpdatedEntityID()
+    local probe_x, probe_y = EntityGetTransform(probe)
+    pos_x = tonumber(pos_x) or probe_x
+    pos_y = tonumber(pos_y) or probe_y
     local terrain_material = wp_get_var(probe, "terrain_material")
     local inventory_material = wp_get_var(probe, "inventory_material")
     if not terrain_material or terrain_material == "" then return end
