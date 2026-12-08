@@ -56,8 +56,12 @@ local function create_block(player, inventory, material_name, available, slot_x)
   if amount <= 0 then return end
 
   local existing = wp_inventory_item_at_slot(player, slot_x, QUICK_SLOT_Y)
+  local existing_material = existing and wp_get_var(existing, "material_name") or nil
+  if existing and existing_material and existing_material ~= "" and not wp_migrate_legacy_block(player, existing) then
+    existing = nil
+  end
   if existing then
-    local existing_material = wp_get_var(existing, "material_name")
+    existing_material = wp_get_var(existing, "material_name")
     if existing_material ~= material_name then
       wp_log(("quick slot %d is occupied; block not created"):format(slot_x + 1))
       GamePrint("That quick slot is occupied")
@@ -83,6 +87,7 @@ local function create_block(player, inventory, material_name, available, slot_x)
 
   wp_set_var(block, "material_name", material_name, 0)
   wp_set_var(block, "amount", "", removed)
+  wp_set_var(block, "inventory_charged", "", 1)
   wp_set_item_inventory_slot(block, slot_x, QUICK_SLOT_Y)
   GamePickUpInventoryItem(player, block, false)
   wp_set_item_inventory_slot(block, slot_x, QUICK_SLOT_Y)

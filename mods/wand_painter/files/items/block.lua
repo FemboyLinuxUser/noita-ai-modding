@@ -7,6 +7,12 @@ local function update_block()
   local item = GetUpdatedEntityID()
   if not item or item == 0 then return end
 
+  -- The LuaComponent is tagged enabled_in_hand, so reaching this point means
+  -- the item is the currently held one; querying Inventory2Component here is fragile.
+  local player = wp_get_player()
+  if not player then return end
+  if not wp_migrate_legacy_block(player, item) then return end
+
   local material_name = wp_get_var(item, "material_name")
   local _, amount = wp_get_var(item, "amount")
   amount = tonumber(amount) or 0
@@ -15,10 +21,6 @@ local function update_block()
     return
   end
 
-  -- The LuaComponent is tagged enabled_in_hand, so reaching this point means
-  -- the item is the currently held one; querying Inventory2Component here is fragile.
-  local player = wp_get_player()
-  if not player then return end
   local frame = GameGetFrameNum()
   wp_set_var(player, "wp_active_block_id", "", item)
   wp_set_var(player, "wp_active_block_frame", "", frame)

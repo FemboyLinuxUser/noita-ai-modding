@@ -132,6 +132,41 @@ function wp_remove_material(inventory, material_name, amount)
   return taken
 end
 
+-- Blocks created before block ownership moved out of the material inventory
+-- were still backed by that inventory. Convert such a block once: move as much
+-- backing as actually remains into the block and shrink or remove unbacked excess.
+function wp_migrate_legacy_block(player, item)
+  local _, charged = wp_get_var(item, "inventory_charged")
+  if charged ~= nil then return true end
+
+  local material_name = wp_get_var(item, "material_name")
+  local _, amount = wp_get_var(item, "amount")
+  amount = tonumber(amount) or 0
+  if not material_name or material_name == "" then
+    return true
+  end
+  if amount <= 0 then
+    wp_set_var(item, "inventory_charged", "", 1)
+    EntityKill(item)
+    return false
+  end
+
+  local inventory = wp_ensure_material_inventory(player)
+  local backed = math.min(amount, wp_material_count(inventory, material_name))
+  if backed > 0 then
+    wp_remove_material(inventory, material_name, backed)
+  end
+  wp_set_var(item, "amount", "", backed)
+  wp_set_var(item, "inventory_charged", "", 1)
+  if backed <= 0 then
+    wp_log(("legacy material block %d has no backed %s left, removing"):format(item, material_name))
+    EntityKill(item)
+    return false
+  end
+  wp_log(("migrated legacy material block %d with %d backed %s"):format(item, backed, material_name))
+  return true
+end
+
 function wp_active_item(player)
   if not player or player == 0 then return 0 end
   local inv = EntityGetFirstComponentIncludingDisabled(player, "Inventory2Component")
