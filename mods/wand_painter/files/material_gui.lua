@@ -167,8 +167,8 @@ function material_gui_update()
     local win_x, win_y = 4, math.max(4, screen_h - win_h - 22)
     local grid_x, grid_y = win_x + 8, win_y + 17
     local cell_w, cell_h, cell_gap = 30, 27, 2
-    local slot_label_y = win_y + 99
-    local slot_y = win_y + 111
+    local slot_label_y = win_y + 104
+    local slot_y = win_y + 116
     local slot_size = 17
 
     mouse_over_panel = mouse_over_panel or inside(mouse_x, mouse_y, win_x, win_y, win_w, win_h) or dragging ~= nil
@@ -238,9 +238,9 @@ function material_gui_update()
       end
     end
 
-    local status = hovered_material or "Drop creates a 100-cell block"
+    local status = hovered_material or "Drop creates up to 100 cells"
     if dragging then status = "Dragging " .. dragging.label end
-    GuiText(gui, win_x + 5, win_y + 132, status, 0.72)
+    GuiText(gui, win_x + 5, win_y + 136, status, 0.72)
 
     if just_up and dragging and mouse_x then
       for slot = 0, SLOT_COUNT - 1 do
