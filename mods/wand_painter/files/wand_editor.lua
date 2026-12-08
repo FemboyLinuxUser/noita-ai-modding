@@ -233,10 +233,15 @@ end
 
 -- Wands painted in a previous session reference images that are blank now; repaint them.
 local function restore_painted_wands()
-  for _, wand in ipairs(EntityGetWithTag("wand") or {}) do
+  local wands = EntityGetWithTag("wand") or {}
+  -- Reserve every saved slot first so a restored wand never takes a slot another stale wand still references.
+  for _, wand in ipairs(wands) do
+    local image = get_var(wand, IMAGE_VAR)
+    if image then slot_used[image] = true end
+  end
+  for _, wand in ipairs(wands) do
     local image = get_var(wand, IMAGE_VAR)
     if image and not images_written[image] then
-      slot_used[image] = true
       local px = decode(get_var(wand, PIXELS_VAR))
       if px then
         log(("restoring painted wand %d (was %s)"):format(wand, image))
